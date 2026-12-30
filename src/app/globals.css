@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --gn-surface: #FFFFFF;
+  --gn-surface-muted: #F4F6F9;
+  --gn-border-soft: #E2E8F0;
+  --gn-ink: #0B1B3D;
+  --gn-ink-body: #475569;
+}
+
+html.dark {
+  --gn-surface: #0B1220;
+  --gn-surface-muted: #111C30;
+  --gn-border-soft: #24334F;
+  --gn-ink: #F1F5F9;
+  --gn-ink-body: #CBD5E1;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-navy: #0B1B3D;
+  --color-navy-light: #132957;
+  --color-fuel: #F05A22;
+  --color-fuel-cta: #C83E0E;
+  --color-fuel-cta-hover: #A8320A;
+  --color-fuel-light: #FF8559;
+  --color-carbon: #0E1117;
+  --color-surface: var(--gn-surface);
+  --color-surface-muted: var(--gn-surface-muted);
+  --color-border-soft: var(--gn-border-soft);
+  --color-ink: var(--gn-ink);
+  --color-ink-body: var(--gn-ink-body);
+
+  --font-heading: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex), "IBM Plex Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-synthesis: none;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
